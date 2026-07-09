@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.$py.class
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+.agents/
+.codex/
+.venv
+env/
+venv/
+
+# Databases & AI Data
+chroma_db/
+*.sqlite3
+*.db
+backend/data/
+
+# Binaries & Build
+bin/
+*.bin
+build/
+dist/
+*.tsbuildinfo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

@@ -1,0 +1,18 @@
+services:
+  postgres:
+    # Major Postgres upgrades require a dump/restore or a fresh volume.
+    # Do not reuse an existing Postgres 16 data directory with Postgres 18.
+    image: pgvector/pgvector:pg18
+    container_name: archiveai-postgres
+    environment:
+      POSTGRES_USER: archiveai
+      POSTGRES_PASSWORD: archiveai_password
+      POSTGRES_DB: archiveai_chat
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-pgvector.sql:/docker-entrypoint-initdb.d/init-pgvector.sql
+
+volumes:
+  postgres_data:
